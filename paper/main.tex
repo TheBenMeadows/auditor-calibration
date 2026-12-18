@@ -15,7 +15,7 @@
 
 \title{Calibrating Auditors of Code-Review Claims,\\and Auditing Their Labels}
 \author{Benjamin Meadows\\Independent Researcher\\\texttt{ben@benjaminmeadows.com}}
-\date{November 2026}
+\date{November 2026; version 1.1, December 2026}
 
 \begin{document}
 \maketitle
@@ -112,6 +112,8 @@ Six lanes ran every case.
 
 \paragraph{A different harness.} SWE-2 High (Cognition's SWE-2 model at its high reasoning-effort setting) ran through Cognition's Devin command-line interface (CLI) in print mode: non-interactive, one prompt in, one printed answer out. In print mode the CLI exits with status 0 and no output when the model reaches for a file tool, so the runner treats any reply under 20 bytes as a failed attempt. For this lane the files the claim names were therefore pasted inline at the audited commit (numbered, within a 120\,KB budget), and tools were forbidden. The SWE-2 lane sees exactly the named files and nothing else, and it differs from the others in harness as well as model.
 
+\paragraph{Reading the verdict.} The runner reads each verdict from the harness's schema-checked output when it is present and otherwise from the first JSON object in the reply text. In the paper's lanes the schema-checked output was absent, and 60 completed rows (Opus 12, Fable 14, Sonnet 5, DeepSeek Flash 21) came from replies that carried prose around a valid JSON verdict, as did 8 rows of the Fable rerun. Scoring those rows as failed attempts moves no headline metric outside its reported 95\% interval; the largest changes are Opus recall (96.2\% to 95.2\%) and Fable specificity (90.2\% to 89.0\%).
+
 \paragraph{Model identifiers.} The runs took place in October 2026. On the Claude lanes the responses reported these model identifiers:
 \texttt{claude-opus-5-5}, \texttt{claude-fable-5-1}, \texttt{claude-sonnet-5-5} and \texttt{claude-haiku-5-5}.
 The proxied lane reported \texttt{deepseek-flash}, and the SWE-2 lane ran as \texttt{swe-2-high}.
@@ -123,7 +125,7 @@ The proxied lane reported \texttt{deepseek-flash}, and the SWE-2 lane ran as \te
 \begin{table}[h]
 \centering\small
 \resizebox{\textwidth}{!}{\input{tables/cost}}
-\caption{Spend and effort per lane over completed runs. The Claude lanes bill the Anthropic API at the reported figure. $^\ast$The DeepSeek figure is the harness's estimate at Anthropic list prices, not the provider's bill. The SWE-2 lane ran on a free tier. Verdict agreement scores the bare verdict against the label.}
+\caption{Spend and effort per lane over completed runs. The Claude lanes bill the Anthropic API at the reported figure. $^\ast$The DeepSeek figure is the harness's estimate at Anthropic list prices, not the provider's bill. The SWE-2 lane ran at no charge, as a model listed as free on the Devin Max plan described under Competing interests. Verdict agreement scores the bare verdict against the label.}
 \label{tab:cost}
 \end{table}
 
@@ -354,7 +356,7 @@ Every number in the text is generated from the analysis outputs by script, and a
 
 \section*{Competing interests}
 
-The author has no affiliation with, and received no funding from, any of the model providers whose models are evaluated here.
+The author has been an unpaid ambassador for Cognition, the developer of Devin and of the SWE-2 model evaluated here, since accepting the role on 2026-09-21. Since 2026-10-12 Cognition has given the author a free Devin Max plan and \$500 in usage credits. Both began before this paper's runs, which took place from 2026-10-12 to 2026-10-18; the SWE-2 lane and two of the three label-panel seats (Gemini 4 Argon and Kimi K3) ran through the Devin CLI on 2026-10-17. The author has no other affiliation with, and has received no other funding from, any of the model providers whose models are evaluated here.
 
 \bibliographystyle{plainnat}
 \bibliography{refs}
