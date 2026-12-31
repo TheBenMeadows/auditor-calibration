@@ -1,3 +1,5 @@
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/TheBenMeadows/auditor-calibration/badge)](https://scorecard.dev/viewer/?uri=github.com/TheBenMeadows/auditor-calibration)
+
 # Calibrating auditors of code-review claims
 
 Code, cases, run data and paper source for "Calibrating Auditors of Code-Review Claims, and Auditing Their Labels" (Benjamin Meadows, 2026). Paper: https://doi.org/10.5281/zenodo.24449095
